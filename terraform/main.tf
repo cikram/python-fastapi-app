@@ -1,6 +1,12 @@
 terraform {
   required_version = ">= 1.9.0"
 
+  # State stocké dans un Secret du namespace (KUBE_NAMESPACE) pour survivre aux runners
+  backend "kubernetes" {
+    secret_suffix = "fastapi-state"
+    config_path   = "~/.kube/config"
+  }
+
   required_providers {
     kubernetes = {
       source  = "hashicorp/kubernetes"
