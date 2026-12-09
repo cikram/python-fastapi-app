@@ -58,3 +58,14 @@ MIT. See [LICENSE](./LICENSE).
 
 #test filtres
 test PR
+
+## Continuous Deployment (OpenShift)
+Every push to `main` runs the **CI** workflow (lint, tests, Docker build, Terraform validate, manifest validation).
+When CI succeeds, the **CD** workflow:
+1. builds and pushes the image to Docker Hub, tagged with the short commit SHA and `latest`;
+2. applies `terraform/` to manage the `fastapi-config` ConfigMap;
+3. deploys `k8s/` (Deployment, Service, Route) on OpenShift and waits for the rollout.
+
+Required GitHub configuration: environment `production` with secrets `DOCKERHUB_USERNAME`,
+`DOCKERHUB_TOKEN`, `KUBECONFIG_CONTENT`, and repository variable `OPENSHIFT_NAMESPACE`.
+
