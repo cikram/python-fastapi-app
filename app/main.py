@@ -7,7 +7,7 @@ app = FastAPI(title=settings.APP_NAME, debug=settings.DEBUG)
 
 @app.get("/")
 def root():
-    return {"message": "the server is now active"}
+    return {"message": "Bonjour de Ikram - version 2"}
 
 
 @app.get("/health")
