@@ -15,4 +15,15 @@ def health():
     return {"ok": True}
 
 
+@app.get("/medicine")
+def medicine():
+    return {
+        "medicines": [
+            {"name": "Paracetamol", "dosage": "500 mg"},
+            {"name": "Ibuprofen", "dosage": "400 mg"},
+            {"name": "Amoxicillin", "dosage": "1 g"},
+        ]
+    }
+
+
 # test filtres

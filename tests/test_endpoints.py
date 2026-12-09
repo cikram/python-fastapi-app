@@ -15,3 +15,12 @@ def test_health_ok():
     res = client.get("/health")
     assert res.status_code == 200
     assert res.json() == {"ok": True}
+
+
+def test_medicine_list():
+    client = TestClient(app)
+    res = client.get("/medicine")
+    assert res.status_code == 200
+    medicines = res.json()["medicines"]
+    assert len(medicines) == 3
+    assert {"name": "Paracetamol", "dosage": "500 mg"} in medicines
