@@ -1,0 +1,32 @@
+name: Keep alive (OpenShift Sandbox)
+
+# Le Sandbox supprime les pods après 12 h de fonctionnement continu :
+# on les redémarre toutes les 8 h pour qu'ils n'atteignent jamais cette limite.
+on:
+  schedule:
+    - cron: "17 */8 * * *"
+  workflow_dispatch:
+
+env:
+  NAMESPACE: ${{ vars.OPENSHIFT_NAMESPACE }}
+
+jobs:
+  keepalive:
+    name: Relancer et renouveler les pods
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Configurer l'accès au cluster (kubectl)
+        env:
+          KUBECONFIG_CONTENT: ${{ secrets.KUBECONFIG_CONTENT }}
+        run: |
+          mkdir -p ~/.kube
+          printf '%s\n' "$KUBECONFIG_CONTENT" > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Remettre les réplicas et redémarrer les pods
+        run: |
+          kubectl scale deployment/fastapi-deployment --replicas=2 -n "$NAMESPACE"
+          kubectl rollout restart deployment/fastapi-deployment -n "$NAMESPACE"
+          kubectl rollout status deployment/fastapi-deployment -n "$NAMESPACE" --timeout=180s
+          kubectl get pods -n "$NAMESPACE"
