@@ -1,10 +1,8 @@
 name: Keep alive (OpenShift Sandbox)
 
-# Le Sandbox supprime les pods après 12 h de fonctionnement continu :
-# on les redémarre toutes les 8 h pour qu'ils n'atteignent jamais cette limite.
+# Relance manuelle de l'application si le Sandbox a arrêté les pods.
+# La relance automatique toutes les 8 h est assurée par le CronJob fastapi-keepalive dans OpenShift.
 on:
-  schedule:
-    - cron: "17 */8 * * *"
   workflow_dispatch:
 
 env:
